@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0f3a40"><meta name="apple-mobile-web-app-title" content="عمل اليوم"><meta name="description" content="عمل اليوم والليلة، وتقويم، وبرنامج سماع لشحذ الهمة">
 <title>خطة التزكية وعمل اليوم والليلة</title><style>
 :root{color-scheme:light dark;--bg:#eef2f1;--card:#fff;--ink:#14262b;--mute:#52666c;--line:#dbe3e2;--top:#0f3a40;--topm:#b9d0d1;--act:#0b6b68;--on:#fff;--gold:#f0b23c;--goldbg:#fdf3dc;--goldink:#6b4700;--done:#e4f1ed}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1719;--card:#152326;--ink:#e6eeee;--mute:#9db2b5;--line:#274044;--top:#0a2a2f;--topm:#a9c4c6;--act:#5cc4ba;--on:#06201f;--goldbg:#33290f;--goldink:#f3cf83;--done:#17332f}}
@@ -74,12 +75,13 @@ nav{position:static}.read{max-width:800px;padding-top:20px}.read h2{font-size:1.
 .two{grid-template-columns:minmax(0,1fr);margin-top:16px;gap:8px}.slot{padding-inline-start:30px}.slot::before{inset-inline-start:9px}.dot{inset-inline-start:-1px}.slot>summary{padding:0 16px}.box{padding:18px 16px}.note{margin-inline-end:12px;margin-inline-start:56px}#toast{bottom:84px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.next{display:none!important}.hero{background:none;color:#000}.hero p{color:#000}body{padding:0}tr{break-inside:avoid}}
+.inst{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1.5px solid #ffffff66;border-radius:10px;background:none;color:#fff;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}.inst:hover{background:#ffffff14}.inh{grid-column:1/-1;color:#fff!important;text-align:center;max-width:none!important}
 </style></head><body>
 <div class="tabs"><div class="wrap" role="tablist" aria-label="أقسام الصفحة"><button type="button" role="tab" id="t-day" aria-controls="day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>اليوم</button><button type="button" role="tab" id="t-hear" aria-controls="hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z"/></svg>السماع</button><button type="button" role="tab" id="t-plan" aria-controls="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>الخطة</button></div></div>
 <div id="day" class="panel" role="tabpanel" aria-labelledby="t-day">
 <div class="hero today"><div class="wrap"><div class="top"><div><h1>عمل اليوم والليلة</h1><p id="dt" tabindex="-1"></p></div>
 <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="rg" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="0 100"/></svg><p id="dp" aria-live="polite"></p></div></div>
-<div class="next" id="up"></div><div class="days" id="days" role="group" aria-label="آخر سبعة أيام"></div><a class="tocal" href="#cal">افتح تقويم الشهر</a></div></div>
+<div class="next" id="up"></div><div class="days" id="days" role="group" aria-label="آخر سبعة أيام"></div><a class="tocal" href="#cal">افتح تقويم الشهر</a><button type="button" class="inst" id="inst" hidden>ثبّت التطبيق على جهازك</button><p class="inh" id="inh" role="status" hidden></p></div></div>
 <div class="wrap two"><div id="list"></div><aside>
 <section class="box" id="cal" aria-labelledby="cm"><div class="ch"><button type="button" id="c-" aria-label="الشهر السابق">‹</button><div><h2 id="cm" aria-live="polite"></h2><p id="chj"></p></div><button type="button" id="c+" aria-label="الشهر التالي">›</button></div>
 <div class="cw" aria-hidden="true"><span>سبت</span><span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span></div><div class="cg" id="cg"></div>
@@ -262,4 +264,11 @@ var now=key(back(0)),per=now4();document.addEventListener('visibilitychange',fun
 var R=document.querySelector('.read'),H=all('h2',R),J=document.createElement('div');J.className='jump';H.forEach(function(x,i){x.id='pl'+i;var a=document.createElement('a');a.href='#pl'+i;a.textContent=x.textContent;J.appendChild(a)});R.insertBefore(J,R.firstChild);
 render();var t0=get('tab','day');tab(T.indexOf(t0)<0?'day':t0);all('aside textarea').forEach(grow);
 })();
-</script></body></html>
+</script><script>(function(){var b=document.getElementById('inst'),p=document.getElementById('inh'),q=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(app){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();return}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();q=e;b.hidden=false});
+addEventListener('appinstalled',function(){b.hidden=true;p.hidden=false;p.textContent='ثُبّت التطبيق، وتجده بين تطبيقاتك باسم «عمل اليوم».'});
+if(ios)b.hidden=false;
+b.onclick=function(){if(q){q.prompt();q.userChoice.then(function(){q=null;b.hidden=true})}else{p.hidden=false;p.textContent='اضغط زر المشاركة في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».'}}})()</script></body></html>
