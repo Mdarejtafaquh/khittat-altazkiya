@@ -93,6 +93,26 @@ tr{display:grid;grid-template-columns:60px 1fr auto;padding:16px;border-top:1px 
 .rv b,#wn,.cg i,.pap>i{font-variant-numeric:tabular-nums}
 @media(prefers-color-scheme:dark){.box,.slot>summary,.next,table{box-shadow:0 0 0 1px #ffffff14,0 4px 24px #0000004d}.rv u{background:linear-gradient(270deg,var(--act),color-mix(in srgb,var(--act) 55%,#fff))!important}}
 .hfold{--fc:var(--gold);--fb:#c98d1d;max-width:340px;margin:22px 0 0}.hfold .flb{color:#3b2a00}.hfold .fback{box-shadow:0 10px 30px -8px #0008}
+.cab{margin:12px 0 20px}.shelf{--pc:var(--act);--pb:color-mix(in srgb,var(--act) 78%,#000);margin:0 0 26px}.shelf.p2{--pc:#c98a12;--pb:#9a6a0e}.shelf.p3{--pc:#2f5f8a;--pb:#234868}
+@media(prefers-color-scheme:dark){.shelf{--pc:#17766f;--pb:#0f524d}.shelf.p3{--pc:#3a6f9e;--pb:#2a5479}.shelf.p2{--pc:#a8730f;--pb:#7d560b}.sh-t h3{filter:brightness(1.5)}}
+.sh-t{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--pc);padding-bottom:6px;margin-bottom:26px}.sh-t h3{margin:0;font-size:1.2rem;color:var(--pc)}.sh-t span{color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 12px;padding-top:8px}
+.file{position:relative;display:block;width:100%;min-height:118px;padding:0;border:0;background:none;font-family:inherit;color:var(--on);cursor:pointer;text-align:start;transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.file .tab{position:absolute;top:-22px;inset-inline-start:0;width:46%;height:24px;background:var(--pb);border-radius:10px 10px 0 0;font-style:normal;font-weight:800;font-size:.85rem;line-height:24px;padding-inline-start:12px;color:#fff;box-sizing:border-box}
+.file .lbl{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:118px;padding:14px;box-sizing:border-box;background:var(--pc);border-radius:0 12px 12px 12px;box-shadow:0 6px 16px -8px #0006;transform-origin:bottom;transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.file .lbl::before{content:"";position:absolute;inset:-6px 10px auto;height:30px;background:var(--card);border-radius:6px;z-index:-1;opacity:0;transition:transform .35s cubic-bezier(.34,1.5,.64,1),opacity .2s;box-shadow:0 1px 4px #0002}.file:hover .lbl::before,.file.open .lbl::before{opacity:1}
+.file small{font-size:.78rem;color:#ffffffcc}.file b{font-size:1.05rem;line-height:1.4;color:#fff}.file em{font-style:normal;font-size:.8rem;margin-top:4px;color:#ffffffd9}
+.file:hover .lbl::before{transform:translateY(-8px)}.file:hover{transform:translateY(-2px)}
+.file.open .lbl{transform:perspective(500px) rotateX(-18deg)}.file.open .lbl::before{transform:translateY(-16px) rotate(-3deg)}.file.open{transform:translateY(-4px)}
+.file.here .lbl{box-shadow:0 0 0 3px var(--gold),0 8px 20px -8px #0007}.file.here em{color:#fff;font-weight:800}.file.done .lbl{filter:saturate(.55)}
+.sheet{margin-top:18px;background:var(--card);border-radius:14px;padding:20px 22px;border-inline-start:6px solid var(--pc);box-shadow:0 10px 30px -14px #0005;animation:out .45s cubic-bezier(.34,1.3,.64,1);background-image:linear-gradient(transparent 31px,color-mix(in srgb,var(--line) 55%,transparent) 32px);background-size:100% 32px}
+@keyframes out{from{opacity:0;transform:translateY(-14px) scale(.98)}}
+.sh-h span{color:var(--pc);font-weight:700;font-size:.92rem}.sh-h h4{margin:2px 0 12px;font-size:1.5rem}
+.sh-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}.sh-g section{margin:0}.sh-g h5{margin:6px 0 4px;font-size:.95rem;color:var(--mute)}.sh-g ul{padding-inline-start:20px}.sh-g p,.sh-g li{margin:0 0 6px}
+.sh-g .gate{grid-column:1/-1;background:var(--goldbg);color:var(--goldink);border-radius:10px;padding:6px 14px}.sh-g .gate h5{color:var(--goldink)}
+.sh-f{margin-top:12px}.sh-f .go{max-width:280px}.here{margin:0;color:var(--act);font-weight:700}
+@media(max-width:820px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.sh-g{grid-template-columns:1fr}.sheet{padding:18px 16px}.sh-f .go{max-width:none}}
+@media(prefers-reduced-motion:reduce){.file,.file .lbl,.file .lbl::before{transition:none}.sheet{animation:none}}
 tr.flash td{animation:fl 1.6s}@keyframes fl{0%,40%{background:var(--goldbg)}}
 @media(prefers-reduced-motion:reduce){.pap,.flap{transition:none}#hear tr.nx td.a a::before{animation:none}.cur .dot::before,.rv u{animation:none}tr.flash td{animation:none}}
 #toast{position:fixed;z-index:9;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#14262b;color:#fff;border-radius:12px;padding:4px 20px;min-width:280px;justify-content:space-between;box-shadow:0 6px 24px #0005}#toast button{border:0;background:none;color:var(--gold);font-family:inherit;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer}
@@ -185,9 +205,7 @@ tr.flash td{animation:fl 1.6s}@keyframes fl{0%,40%{background:var(--goldbg)}}
 <li><b>الفتور متوقع:</b> «لكل عمل شرة، ولكل شرة فترة، فمن كانت فترته إلى سنتي.. فقد اهتدى»، صححه الألباني. <a href="https://shamela.ws/book/171/128" target="_blank" rel="noopener">صحيح الترغيب (١/ ١٣١)</a></li>
 <li><b>الهمة تأتي بالسير:</b> كلما أدمن السير وواظب عليه.. ذابت كثافة الطبع، وظهرت عليه همة المسافرين. <a href="https://shamela.ws/book/251/485" target="_blank" rel="noopener">طريق الهجرتين (١/ ٣٩٩)</a></li></ul>
 <h2>المراحل</h2><p>المدد والمقادير هنا ترتيب اجتهادي، لا توقيف فيه، فتُعدَّل بحسب حاله.</p>
-<div class="ph"><div><h3>١. التثبيت <span>الأسابيع ١–٤</span></h3><p>الصلوات الخمس في وقتها، وجزء من القرآن كل يوم: حزب أول النهار وحزب آخره، وإغلاق باب معصية واحد هو أكثرها إضرارًا به.</p><p><b>لا ينتقل حتى</b> يحفظ الفرائض، ويتم الورد ٥ أيام من ٧ أسبوعين متتاليين.</p></div>
-<div><h3>٢. البناء <span>الأسابيع ٥–٨</span></h3><p>يزيد: الجماعة ما استطاع، والوتر ولو ركعة، وأذكار الصباح والمساء، ويثبت على الجزء.</p><p><b>لا ينتقل حتى</b> يثبت على ذلك أسبوعين.</p></div>
-<div><h3>٣. الترقي <span>الأسابيع ٩–١٢</span></h3><p>يزيد: السنن الرواتب، وصيام يوم في الأسبوع أو ثلاثة في الشهر، وصدقة سر، وخدمة أهله.</p><p><b>الغاية:</b> يستقر له برنامج يقدر عليه عامًا.</p></div></div>
+<div id="cab" class="cab"></div>
 <p>لا يزيد أكثر من عمل واحد في الأسبوع، ولو وجد نشاطًا. وما كان عليه من واجب أو حق لآدمي.. فلا ينتظر المراحل، بل يبدأ به فورًا.</p>
 <h2>اليوم العملي</h2><ul>
 <li><b>بعد الفجر (٥ دقائق)، المشارطة:</b> يحدد لنفسه عمل اليوم، وموضع الزلل المتوقع، وكيف يتجنبه. <a href="https://shamela.ws/book/98087/371" target="_blank" rel="noopener">مختصر منهاج القاصدين (ص ٣٧١)</a></li>
@@ -324,6 +342,38 @@ var sat=back((new Date().getDay()+1)%7),wk='rv-'+key(sat);all('[data-w]').forEac
 var now=key(back(0)),per=now4();document.addEventListener('visibilitychange',function(){if(document.hidden)return;var k=key(back(0)),n=now4();if(k!==now||n!==per){if(k!==now)sel=0;now=k;per=n;open={};render()}});
 var R=document.querySelector('.read'),H=all('h2',R),J=document.createElement('div');J.className='jump';H.forEach(function(x,i){x.id='pl'+i;var a=document.createElement('a');a.href='#pl'+i;a.textContent=x.textContent;J.appendChild(a)});R.insertBefore(J,R.firstChild);
 render();var t0=get('tab','day');tab(T.indexOf(t0)<0?'day':t0);all('aside textarea').forEach(grow);
+(function(){var C=$('cab');if(!C)return;var N={5:'الجماعة ما استطعت',6:'الوتر',7:'أذكار الصباح والمساء',9:'السنن الرواتب',10:'صيام يوم',11:'صدقة السر',12:'خدمة الأهل'};
+var PH=[{n:'التثبيت',r:'الأسابيع ١–٤',c:'p1',base:['الصلوات الخمس في وقتها','جزء من القرآن كل يوم: حزب أول النهار وحزب آخره','إغلاق باب معصية واحد هو أكثرها إضرارًا بك']},
+{n:'البناء',r:'الأسابيع ٥–٨',c:'p2',base:['ما ثبّتّه في المرحلة الأولى كله']},
+{n:'الترقي',r:'الأسابيع ٩–١٢',c:'p3',base:['ما ثبّتّه في المرحلتين قبلها كله']}];
+var WK=[0,
+{t:'أول الطريق',f:'ابدأ بالأصل الثابت وحده، واختر الباب الذي ستغلقه، واكتبه برمز لا يفهمه غيرك.'},
+{t:'موعد الحزبين',f:'اربط حزب أول النهار بصلاة الفجر، وحزب آخره بصلاة ثابتة، واجعل الهاتف بعيدًا.'},
+{t:'إغلاق الباب',f:'تتبّع ما يوصلك إلى الباب الذي أغلقته: الوقت والمكان والجهاز، واقطعه من أوله.'},
+{t:'ميزان التثبيت',f:'راجع أسابيعك الأربعة بصدق قبل أن تنتقل.',g:'لا تنتقل حتى تحفظ الفرائض، وتتم الورد ٥ أيام من ٧ أسبوعين متتاليين.'},
+{t:'إلى المسجد'},{t:'وتر الليل'},{t:'حصن الذكر'},
+{t:'ميزان البناء',f:'لا زيادة هذا الأسبوع، بل اختبار لما بنيت.',g:'لا تنتقل حتى تثبت على أعمال المرحلة أسبوعين.'},
+{t:'سياج الفرائض'},{t:'جُنّة الصوم'},{t:'صدقة السر'},
+{t:'برّ البيت',f:'آخر زيادة في الخطة.',g:'الغاية: أن يستقر لك برنامج تقدر عليه عامًا.'}];
+var op=0;
+function hear(w){if(w>4)return '<p>اختر مادة واحدة من «بعد البرنامج» في تبويب السماع.</p>';var S=$('s'+w);if(!S)return '';
+return '<ul>'+rows(S).map(function(r){return '<li><a href="#'+r.id+'" data-row="'+r.id+'">'+fe(r.querySelector('.a a').textContent)+'</a> <small>'+fe(r.querySelector('small').firstChild.textContent)+'، '+fe(r.querySelector('.b').textContent)+'</small></li>'}).join('')+'</ul>'}
+function sheet(w){var x=WK[w],ph=PH[w<5?0:w<9?1:2],add=N[w];
+return '<div class="sheet '+ph.c+'" id="sh'+w+'" role="region" aria-label="ملف الأسبوع '+ar(w)+'"><div class="sh-h"><span>الأسبوع '+ar(w)+' · مرحلة '+ph.n+'</span><h4>'+x.t+'</h4></div>'+
+'<div class="sh-g"><section><h5>الأصل الثابت</h5><ul>'+ph.base.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></section>'+
+'<section class="add"><h5>زيادة الأسبوع</h5><p>'+(add?'<b>'+add+'</b>، ولا تزد غيرها ولو وجدت نشاطًا.':'لا زيادة. ثبّت الأصل.')+'</p>'+(x.f?'<p>'+x.f+'</p>':'')+'</section>'+
+'<section><h5>سماع الأسبوع</h5>'+hear(w)+'</section>'+
+(x.g?'<section class="gate"><h5>'+(w===12?'الغاية':'شرط الانتقال')+'</h5><p>'+x.g+'</p></section>':'')+'</div>'+
+'<div class="sh-f">'+(w===week?'<p class="here">هذا أسبوعك الحالي</p>':'<button type="button" class="go" data-set="'+w+'">اجعله أسبوعي الحالي</button>')+'</div></div>'}
+function draw(){var h='';PH.forEach(function(ph,k){h+='<div class="shelf '+ph.c+'"><div class="sh-t"><h3>'+ar(k+1)+'. '+ph.n+'</h3><span>'+ph.r+'</span></div><div class="row">';
+for(var w=k*4+1;w<=k*4+4;w++){var st=w<week?'done':w===week?'here':'';
+h+='<button type="button" class="file '+st+(op===w?' open':'')+'" data-w="'+w+'" aria-expanded="'+(op===w)+'" aria-controls="sh'+w+'"><i class="tab">'+ar(w)+'</i><span class="lbl"><small>الأسبوع '+ar(w)+'</small><b>'+WK[w].t+'</b><em>'+(st==='done'?'✓ مضى':st==='here'?'أنت هنا':N[w]?'+ '+N[w]:'تثبيت')+'</em></span></button>'}
+h+='</div>'+(op&&op>k*4&&op<=k*4+4?sheet(op):'')+'</div>'});C.innerHTML=h;
+all('.file',C).forEach(function(b){b.onclick=function(){var w=+b.dataset.w;op=op===w?0:w;draw();var f=C.querySelector('[data-w="'+w+'"]');f.focus();if(op){var s=$('sh'+w);s&&s.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}});
+all('[data-set]',C).forEach(function(b){b.onclick=function(){setw(+b.dataset.set);draw()}});
+all('[data-row]',C).forEach(function(a){a.onclick=function(e){e.preventDefault();tab('hear');var t=$(a.dataset.row);t.scrollIntoView({block:'center'});t.classList.add('flash');setTimeout(function(){t.classList.remove('flash')},1600)}})}
+C.addEventListener('keydown',function(e){if(e.key==='Escape'&&op){var w=op;op=0;draw();C.querySelector('[data-w="'+w+'"]').focus()}});
+draw();var sw=setw;setw=function(n){sw(n);draw()}})();
 })();
 </script><script>(function(){var b=document.getElementById('inst'),p=document.getElementById('inh'),q=null;
 if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(g){g.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)g.update()})}).catch(function(){})}
