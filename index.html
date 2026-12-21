@@ -127,6 +127,7 @@ tr.flash td{animation:fl 1.6s}@keyframes fl{0%,40%{background:var(--goldbg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.next{display:none!important}.hero{background:none;color:#000}.hero p{color:#000}body{padding:0}tr{break-inside:avoid}}
 .inst{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1.5px solid #ffffff66;border-radius:10px;background:none;color:#fff;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}.inst:hover{background:#ffffff14}.inh{grid-column:1/-1;color:#fff!important;text-align:center;max-width:none!important}
+.ver{text-align:center;color:var(--mute);font-size:.8rem;margin:18px 0 90px}
 </style></head><body>
 <div class="tabs"><div class="wrap" role="tablist" aria-label="أقسام الصفحة"><button type="button" role="tab" id="t-day" aria-controls="day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>اليوم</button><button type="button" role="tab" id="t-hear" aria-controls="hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z"/></svg>السماع</button><button type="button" role="tab" id="t-plan" aria-controls="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>الخطة</button></div></div>
 <div id="day" class="panel" role="tabpanel" aria-labelledby="t-day">
@@ -382,4 +383,4 @@ if(app){if(navigator.storage&&navigator.storage.persist)navigator.storage.persis
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();q=e;b.hidden=false});
 addEventListener('appinstalled',function(){b.hidden=true;p.hidden=false;p.textContent='ثُبّت التطبيق، وتجده بين تطبيقاتك باسم «عمل اليوم».'});
 if(ios)b.hidden=false;
-b.onclick=function(){if(q){q.prompt();q.userChoice.then(function(){q=null;b.hidden=true})}else{p.hidden=false;p.textContent='اضغط زر المشاركة في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».'}}})()</script></body></html>
+b.onclick=function(){if(q){q.prompt();q.userChoice.then(function(){q=null;b.hidden=true})}else{p.hidden=false;p.textContent='اضغط زر المشاركة في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».'}}})()</script><p class="ver">الإصدار: ٢١ ديسمبر، ٠٨:٤٤</p></body></html>
