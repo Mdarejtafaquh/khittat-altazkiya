@@ -308,7 +308,7 @@ var R=document.querySelector('.read'),H=all('h2',R),J=document.createElement('di
 render();var t0=get('tab','day');tab(T.indexOf(t0)<0?'day':t0);all('aside textarea').forEach(grow);
 })();
 </script><script>(function(){var b=document.getElementById('inst'),p=document.getElementById('inh'),q=null;
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(g){g.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)g.update()})}).catch(function(){})}
 var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 if(app){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();return}
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();q=e;b.hidden=false});
