@@ -113,6 +113,9 @@ tr{display:grid;grid-template-columns:60px 1fr auto;padding:16px;border-top:1px 
 .sh-f{margin-top:12px}.sh-f .go{max-width:280px}.here{margin:0;color:var(--act);font-weight:700}
 @media(max-width:820px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.sh-g{grid-template-columns:1fr}.sheet{padding:18px 16px}.sh-f .go{max-width:none}}
 @media(prefers-reduced-motion:reduce){.file,.file .lbl,.file .lbl::before{transition:none}.sheet{animation:none}}
+.sy .sy-on-only{display:none}.sy.on .sy-on-only{display:block}.sy.on .sy-off-only{display:none}.sy ol{list-style:arabic-indic;padding-inline-start:24px;margin:6px 0 10px}.sy li{margin:0 0 4px}.sy a{color:var(--act)}
+.sy input{width:100%;box-sizing:border-box;min-height:46px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:.95rem}.sy .f{display:block;white-space:normal;margin-bottom:10px}
+.sy-s{color:var(--act);font-weight:700}.sy-s.bad{color:#b3261e}.sy-b{display:grid;gap:8px}.sy-m:empty{display:none}.sy-m{color:var(--mute);font-size:.92rem}
 tr.flash td{animation:fl 1.6s}@keyframes fl{0%,40%{background:var(--goldbg)}}
 @media(prefers-reduced-motion:reduce){.pap,.flap{transition:none}#hear tr.nx td.a a::before{animation:none}.cur .dot::before,.rv u{animation:none}tr.flash td{animation:none}}
 #toast{position:fixed;z-index:9;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#14262b;color:#fff;border-radius:12px;padding:4px 20px;min-width:280px;justify-content:space-between;box-shadow:0 6px 24px #0005}#toast button{border:0;background:none;color:var(--gold);font-family:inherit;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer}
@@ -141,6 +144,12 @@ tr.flash td{animation:fl 1.6s}@keyframes fl{0%,40%{background:var(--goldbg)}}
 <div class="box"><div class="wk"><button type="button" id="w-" aria-label="الأسبوع السابق">−</button><p><b id="wn"></b><span id="wp"></span></p><button type="button" id="w+" aria-label="الأسبوع التالي">+</button></div><p class="gate" id="wg"></p><label class="f">الباب الذي أغلقته، برمز لا يفهمه غيرك<textarea rows="1" id="bab"></textarea></label></div>
 <div class="box"><h2>آخر ٧ أيام</h2><div class="rv" id="rv"></div>
 <label class="f">ما أكثر سبب أسقطني؟<textarea rows="1" data-w="why"></textarea></label><label class="f">ما التعديل الواحد للأسبوع القادم؟<textarea rows="1" data-w="fix"></textarea></label></div>
+<section class="box sy" id="sync" aria-labelledby="syh"><h2 id="syh">المزامنة بين أجهزتك</h2>
+<div class="sy-off-only"><p>ما تسجله هنا محفوظ على هذا الجهاز وحده. لتراه على جهازك الآخر، اربط الجهازين بمفتاح من حسابك على جيت هب، فتُحفظ بياناتك في ملف سري فيه.</p>
+<ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=%D8%AE%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B2%D9%83%D9%8A%D8%A9%20-%20%D9%85%D8%B2%D8%A7%D9%85%D9%86%D8%A9" target="_blank" rel="noopener">أنشئ مفتاحًا</a> صلاحيته <b>gist</b> وحدها، واختر مدته.</li><li>انسخه والصقه هنا، ثم افعل الشيء نفسه على جهازك الآخر.</li></ol>
+<label class="f">مفتاح جيت هب<input type="password" autocomplete="off" spellcheck="false" dir="ltr"></label><button type="button" class="go sy-go">اربط هذا الجهاز</button></div>
+<div class="sy-on-only"><p class="sy-s" role="status"></p><div class="sy-b"><button type="button" class="go sy-now">زامن الآن</button><button type="button" class="go ghost sy-off">افصل هذا الجهاز</button></div></div>
+<p class="sy-m" role="status"></p></section>
 <div class="box"><h2>مادة السماع التالية</h2>
 <div class="fold" id="fold"></div>
 <p id="nh"></p><button type="button" class="go ghost" id="gh">افتح برنامج السماع</button></div></aside></div>
@@ -376,6 +385,75 @@ all('[data-row]',C).forEach(function(a){a.onclick=function(e){e.preventDefault()
 C.addEventListener('keydown',function(e){if(e.key==='Escape'&&op){var w=op;op=0;draw();C.querySelector('[data-w="'+w+'"]').focus()}});
 draw();var sw=setw;setw=function(n){sw(n);draw()}})();
 })();
+
+/* مزامنة بين الأجهزة عبر ملف سري (gist) في حساب جيت هب صاحب التطبيق */
+(function(){
+var P='himma-',SK=P+'~sync',TK=P+'~ts',FN='himma.json',DESC='himma-sync · خطة التزكية وعمل اليوم والليلة',API='https://api.github.com';
+var SP=Storage.prototype,raw=SP.setItem,rawDel=SP.removeItem,LS=localStorage;
+function jp(s,d){try{var v=JSON.parse(s);return v==null?d:v}catch(e){return d}}
+function syncable(k){return k&&k.indexOf(P)===0&&k.charAt(P.length)!=='~'&&k!==P+'tab'}
+function isDay(k){return k.indexOf(P+'d-')===0}
+function TS(){return jp(LS.getItem(TK),{})}
+function saveTS(t){raw.call(LS,TK,JSON.stringify(t))}
+var dirty=false,timer=null;
+SP.setItem=function(k,v){
+ if(this===LS&&syncable(k)){var old=LS.getItem(k);v=String(v);
+  if(old!==v){var t=TS(),now=Date.now();
+   if(isDay(k)){var a=jp(old,{}),b=jp(v,{});Object.keys(Object.assign({},a,b)).forEach(function(f){if(JSON.stringify(a[f])!==JSON.stringify(b[f]))t[k+'|'+f]=now})}
+   else t[k]=now;
+   raw.call(this,k,v);saveTS(t);dirty=true;soon();return}}
+ return raw.call(this,k,v)};
+function cfg(){return jp(LS.getItem(SK),null)}
+function setCfg(c){if(c)raw.call(LS,SK,JSON.stringify(c));else rawDel.call(LS,SK)}
+function snap(){var d={};for(var i=0;i<LS.length;i++){var k=LS.key(i);if(syncable(k))d[k]=LS.getItem(k)}return {v:1,data:d,ts:TS()}}
+/* دمج: لكل مفتاح الأحدث، وسجلات الأيام بندًا بندًا. عند التساوي يبقى المحلي إن وُجد */
+function merge(L,R){var out={v:1,data:{},ts:{}},keys={};[L,R].forEach(function(x){Object.keys(x.data||{}).forEach(function(k){keys[k]=1})});
+ Object.keys(keys).forEach(function(k){
+  if(isDay(k)){var a=jp(L.data[k],{}),b=jp(R.data[k],{}),o={},fs={};Object.keys(a).concat(Object.keys(b)).forEach(function(f){fs[f]=1});
+   Object.keys(fs).forEach(function(f){var tk=k+'|'+f,ta=L.ts[tk]||0,tb=R.ts[tk]||0,ua=f in a,ub=f in b,useB=ub&&(!ua||tb>ta);
+    o[f]=useB?b[f]:a[f];var tt=Math.max(ta,tb);if(tt)out.ts[tk]=tt});
+   var so={};Object.keys(o).sort().forEach(function(f){so[f]=o[f]});out.data[k]=JSON.stringify(so)}
+  else{var ta=L.ts[k]||0,tb=R.ts[k]||0,ua=k in L.data,ub=k in (R.data||{});out.data[k]=(ub&&(!ua||tb>ta))?R.data[k]:L.data[k];var tt=Math.max(ta,tb);if(tt)out.ts[k]=tt}});
+ return out}
+function canon(x){var o={};Object.keys(x||{}).sort().forEach(function(k){o[k]=x[k]});return JSON.stringify(o)}
+function same(a,b){return canon(a.data)===canon(b.data)&&canon(a.ts)===canon(b.ts)}
+function gh(c,path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+c.t,'Accept':'application/vnd.github+json'};opt.cache='no-store';if(opt.body)opt.headers['Content-Type']='application/json';
+ return fetch(API+path,opt).then(function(r){if(r.status===401||r.status===403){var e=new Error('auth');e.code=r.status;throw e}if(!r.ok)throw new Error('http '+r.status);return r.status===204?null:r.json()})}
+function findGist(c){var page=1;function next(){return gh(c,'/gists?per_page=100&page='+page).then(function(L){var g=L.filter(function(x){return x.description===DESC&&x.files&&x.files[FN]})[0];if(g)return g.id;if(L.length<100)return null;page++;return next()})}return next()}
+var busy=null,last=0,state='';
+function run(){var c=cfg();if(!c||!c.t)return Promise.resolve();if(busy)return busy;
+ busy=(c.id?Promise.resolve(c.id):findGist(c).then(function(id){if(id){c.id=id;setCfg(c)}return id})).then(function(id){
+  var L=snap();dirty=false;
+  if(!id)return gh(c,'/gists',{method:'POST',body:JSON.stringify({description:DESC,public:false,files:{'himma.json':{content:JSON.stringify(L)}}})}).then(function(g){c.id=g.id;setCfg(c);return 0});
+  return gh(c,'/gists/'+id).then(function(g){var f=g.files&&g.files[FN],R=f?jp(f.content,{v:1,data:{},ts:{}}):{v:1,data:{},ts:{}},M=merge(L,R),ch=0;
+   Object.keys(M.data).forEach(function(k){if(LS.getItem(k)!==M.data[k]){raw.call(LS,k,M.data[k]);ch++}});saveTS(Object.assign(TS(),M.ts));
+   var put=same(M,R)?Promise.resolve():gh(c,'/gists/'+id,{method:'PATCH',body:JSON.stringify({files:{'himma.json':{content:JSON.stringify(M)}}})});
+   return put.then(function(){return ch})})
+ }).then(function(ch){last=Date.now();state='ok';show();if(ch)refresh()}).catch(function(e){state=e.message==='auth'?'auth':(navigator.onLine===false?'off':'err');show()}).then(function(){busy=null;if(dirty)soon()});
+ return busy}
+function soon(){if(!cfg())return;clearTimeout(timer);timer=setTimeout(run,3000)}
+var pend=false;function refresh(){var a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&a.type==='text')){pend=true;return}location.reload()}
+document.addEventListener('focusout',function(){if(pend){pend=false;setTimeout(refresh,300)}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});
+addEventListener('online',run);setInterval(function(){if(!document.hidden)run()},60000);
+/* الواجهة */
+var B=document.getElementById('sync');
+function t2(n){return new Date(n).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}
+function show(){if(!B)return;var c=cfg(),s=B.querySelector('.sy-s');
+ B.classList.toggle('on',!!c);
+ if(!c){s.textContent='';return}
+ s.textContent=state==='ok'?'مربوط، آخر مزامنة '+t2(last):state==='auth'?'المفتاح لم يعد صالحًا. افصل هذا الجهاز واربطه بمفتاح جديد.':state==='off'?'لا اتصال الآن، وستُرفع تغييراتك حين يعود.':state==='err'?'تعذرت المزامنة، وسأحاول بعد قليل.':'جارٍ المزامنة…';
+ s.className='sy-s'+(state==='auth'||state==='err'?' bad':'')}
+if(B){B.querySelector('.sy-go').onclick=function(){var i=B.querySelector('input'),v=i.value.trim(),m=B.querySelector('.sy-m');
+  if(!/^(ghp_|github_pat_)\w{20,}/.test(v)){m.textContent='هذا لا يشبه مفتاح جيت هب. يبدأ المفتاح بـ ghp_ أو github_pat_';return}
+  m.textContent='جارٍ الربط…';setCfg({t:v});i.value='';state='';show();
+  run().then(function(){if(state==='ok'){m.textContent='رُبط هذا الجهاز. اربط جهازك الآخر بالمفتاح نفسه.'}else if(state==='auth'){setCfg(null);show();m.textContent='رفض جيت هب المفتاح. تأكد أن صلاحيته gist، وأنه لم تنته مدته.'}else{m.textContent='تعذر الاتصال بجيت هب. جرّب بعد قليل.'}})};
+ B.querySelector('.sy-now').onclick=function(){state='';show();run()};
+ B.querySelector('.sy-off').onclick=function(){setCfg(null);state='';show();B.querySelector('.sy-m').textContent='فُصل هذا الجهاز، وبقيت بياناته عليه. واحذف المفتاح من إعدادات جيت هب إن لم تعد تحتاجه.'};
+ show()}
+window.himmaSync={run:run,merge:merge};
+if(cfg())run();
+})();
 </script><script>(function(){var b=document.getElementById('inst'),p=document.getElementById('inh'),q=null;
 if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(g){g.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)g.update()})}).catch(function(){})}
 var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
@@ -383,4 +461,4 @@ if(app){if(navigator.storage&&navigator.storage.persist)navigator.storage.persis
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();q=e;b.hidden=false});
 addEventListener('appinstalled',function(){b.hidden=true;p.hidden=false;p.textContent='ثُبّت التطبيق، وتجده بين تطبيقاتك باسم «عمل اليوم».'});
 if(ios)b.hidden=false;
-b.onclick=function(){if(q){q.prompt();q.userChoice.then(function(){q=null;b.hidden=true})}else{p.hidden=false;p.textContent='اضغط زر المشاركة في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».'}}})()</script><p class="ver">الإصدار: ٢١ ديسمبر، ٠٨:٤٤</p></body></html>
+b.onclick=function(){if(q){q.prompt();q.userChoice.then(function(){q=null;b.hidden=true})}else{p.hidden=false;p.textContent='اضغط زر المشاركة في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».'}}})()</script><p class="ver">الإصدار: ٢١ ديسمبر، ١١:١٣</p></body></html>
